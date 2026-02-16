@@ -1,0 +1,15 @@
+# Ignore Python virtual environments
+backend/venv/
+.venv/
+env/
+
+# Ignore Node dependencies
+frontend/node_modules/
+.cache/
+
+# Ignore large OS files
+*.dll
+*.exe
+.env
+backend/.env
+frontend/.env
