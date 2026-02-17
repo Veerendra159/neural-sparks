@@ -1,0 +1,1 @@
+{"model_type": "transformer", "num_layers": 12, "d_model": 768, "num_heads": 12, "d_ff": 3072, "dropout_rate": 0.1, "activation_function": "gelu"}

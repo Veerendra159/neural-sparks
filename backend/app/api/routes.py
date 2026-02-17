@@ -1,19 +1,17 @@
-from fastapi import APIRouter, Header, HTTPException
-from app.services.ai_service import analyze_code
-from app.config import FRONTEND_API_KEY
+# API Routes for Code Analysis and Optimization
 
-router = APIRouter()
+from flask import Blueprint, request, jsonify
 
-@router.post("/analyze")
-async def analyze(data: dict, x_api_key: str = Header(None)):
-    # ✅ API key validation
-    if x_api_key != FRONTEND_API_KEY:
-        raise HTTPException(status_code=403, detail="Invalid API Key")
+api_routes = Blueprint('api_routes', __name__)
 
-    code = data.get("code")
-    if not code:
-        raise HTTPException(status_code=400, detail="Code is required")
+@api_routes.route('/analyze', methods=['POST'])
+def analyze_code():
+    code = request.json.get('code')
+    # Add code analysis logic here
+    return jsonify({'message': 'Code analysis complete', 'result': {}}), 200
 
-    # Call AI service
-    result = analyze_code(code)
-    return {"analysis": result}
+@api_routes.route('/optimize', methods=['POST'])
+def optimize_code():
+    code = request.json.get('code')
+    # Add code optimization logic here
+    return jsonify({'message': 'Code optimization complete', 'result': {}}), 200

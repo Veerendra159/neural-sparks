@@ -1,0 +1,21 @@
+# Code Review Prompt Template
+
+## Description
+Please provide a detailed code review based on the following criteria:
+
+1. **Code Quality:** Assess readability, style, and structure.
+2. **Functionality:** Check for correctness and whether the code meets requirements.
+3. **Efficiency:** Evaluate performance and resource usage.
+4. **Testing:** Ensure proper test coverage and effectiveness.
+5. **Documentation:** Verify that comments and documentation are clear and helpful.
+
+## Review Summary
+- **Strengths:**
+  
+- **Areas for Improvement:**
+  
+- **Additional Comments:**
+  
+---
+*Reviewer:* [Your Name]  
+*Date:* [Review Date]

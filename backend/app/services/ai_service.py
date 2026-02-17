@@ -1,30 +1,24 @@
-import os
-import requests
-from app.config import HF_API_KEY
+# Example code demonstrating integration
+# Import necessary libraries
+from huggingface_api import HuggingFaceAPI
+from gemini_api import GeminiAPI
 
-# ✅ HuggingFace Router endpoint for StarCoder
-HF_API_URL = "https://router.huggingface.co/models/bigcode/starcoder"
+# Initialize APIs
+hf_api = HuggingFaceAPI(api_key="YOUR_HF_API_KEY")
+gemini_api = GeminiAPI(api_key="YOUR_GEMINI_API_KEY")
 
-def analyze_with_huggingface(code: str):
-    headers = {
-        "Authorization": f"Bearer {HF_API_KEY}",
-        "Content-Type": "application/json"
-    }
+# Define function for AI tasks
+def perform_ai_task(data):
+    # Use HuggingFace API
+    model_output = hf_api.predict(data)
+    
+    # Use Gemini API
+    result = gemini_api.analyze(model_output)
+    
+    return result
 
-    payload = {"inputs": code}
-
-    response = requests.post(HF_API_URL, headers=headers, json=payload)
-
-    if response.status_code == 503:
-        return {"error": "Model is loading, please try again in a few seconds"}
-
-    if response.status_code != 200:
-        return {"error": response.text}
-
-    return response.json()
-
-
-def analyze_code(code: str, provider="huggingface"):
-    if provider == "huggingface":
-        return analyze_with_huggingface(code)
-    return {"error": "Only HuggingFace provider is supported now"}
+# Example usage
+if __name__ == "__main__":
+    input_data = "Hello, world!"
+    output = perform_ai_task(input_data)
+    print("Final Result:", output)

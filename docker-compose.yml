@@ -1,0 +1,20 @@
+version: '3'
+services:
+  app:
+    image: your-image-name
+    ports:
+      - '8080:80'
+    environment:
+      - ENV_VAR=value
+    volumes:
+      - ./app:/app
+  db:
+    image: postgres
+    environment:
+      - POSTGRES_DB=your-db-name
+      - POSTGRES_USER=your-username
+      - POSTGRES_PASSWORD=your-password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+volumes:
+  db_data:
